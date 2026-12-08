@@ -8,10 +8,6 @@
 html,body{margin:0;padding:0;background:#fff}
 *{box-sizing:border-box}
 .mk1{position:relative;max-width:680px;margin:0 auto;padding:12px 12px 6px;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a}
-.mk1 .ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 8px}
-.mk1 button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#1a1a1a;cursor:pointer}
-.mk1 button:hover{border-color:#777}
-.mk1 button[aria-pressed="false"]{opacity:.5}
 .mk1 .hint{font-size:12px;color:#777;text-align:center;margin:0 0 14px}
 .mk1 .row{margin:0 0 20px}
 .mk1 .lbl{font-size:14px;font-weight:600;line-height:1.3;margin:0 0 6px}
@@ -31,7 +27,6 @@ html,body{margin:0;padding:0;background:#fff}
 .mk1 .gap.g2{left:90.909%;width:9.091%}
 .mk1 .ann{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:12px;color:#555;margin:12px 76px 0 0}
 .mk1 .ann span:last-child{margin-left:auto;text-align:right}
-.mk1.no-ghost .ghost,.mk1.no-ghost .gap,.mk1.no-ghost .ann{visibility:hidden}
 .mk1 .cap{font-size:13px;color:#555;text-align:center;margin:4px 0 4px;line-height:1.4}
 .mk1 .tip{position:absolute;left:0;top:0;pointer-events:none;background:#1a1a1a;color:#fff;font-size:12.5px;line-height:1.45;padding:8px 10px;border-radius:6px;width:max-content;max-width:240px;opacity:0;transition:opacity .12s;z-index:5}
 @media (max-width:440px){
@@ -40,7 +35,6 @@ html,body{margin:0;padding:0;background:#fff}
   .mk1 .val{width:58px;font-size:13px}
   .mk1 .ann{margin-right:0;font-size:11.5px}
   .mk1 .cap{font-size:12px}
-  .mk1 button{font-size:12px;padding:5px 10px}
 }
 @media (max-height:380px){.mk1 .hint{display:none}.mk1 .row{margin-bottom:14px}}
 @media (prefers-reduced-motion:reduce){.mk1 .bar{animation:none}}
@@ -48,10 +42,6 @@ html,body{margin:0;padding:0;background:#fff}
 </head>
 <body>
 <div class="mk1" id="mk1-root">
-  <div class="ctl">
-    <button type="button" id="mk1-ghost-btn" aria-pressed="true">Hiện khung giai đoạn nền</button>
-    <button type="button" id="mk1-replay">Phát lại hiệu ứng</button>
-  </div>
   <p class="hint">Rê chuột hoặc chạm vào từng thanh để xem chi tiết</p>
 
   <div role="img" aria-label="Trung vị số ngày nước Mekong chảy ngược vào Biển Hồ: 132 ngày giai đoạn nền, 113 ngày giai đoạn 2010–2024, 104 ngày khi tính thêm đáy sông hạ thấp">
@@ -93,7 +83,7 @@ html,body{margin:0;padding:0;background:#fff}
     </div>
   </div>
 
-  <p class="cap"Nguồn: Morovati và cộng sự, 2026.</p>
+  <p class="cap">Nguồn: Morovati và cộng sự, 2026.</p>
   <div class="tip" id="mk1-tip" role="tooltip"></div>
 </div>
 
@@ -132,24 +122,6 @@ html,body{margin:0;padding:0;background:#fff}
     if (e.pointerType !== 'mouse') hideTimer = setTimeout(hideTip, 3500);
   });
   root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hideTip(); });
-
-  /* ---------- Nút bật/tắt khung nền ---------- */
-  var ghostBtn = document.getElementById('mk1-ghost-btn');
-  ghostBtn.addEventListener('click', function () {
-    var on = ghostBtn.getAttribute('aria-pressed') !== 'true';
-    ghostBtn.setAttribute('aria-pressed', on);
-    root.classList.toggle('no-ghost', !on);
-  });
-
-  /* ---------- Phát lại hiệu ứng ---------- */
-  document.getElementById('mk1-replay').addEventListener('click', function () {
-    var bars = root.querySelectorAll('.bar');
-    for (var i = 0; i < bars.length; i++) {
-      bars[i].style.animation = 'none';
-      void bars[i].offsetWidth;
-      bars[i].style.animation = '';
-    }
-  });
 
   /* ---------- Tự báo chiều cao cho trang nhúng (Flourish / iframe) ---------- */
   var lastH = 0;
